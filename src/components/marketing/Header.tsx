@@ -1,4 +1,11 @@
 import { useState } from 'react'
+
+const languages = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'si', label: 'සිං', name: 'සිංහල' },
+  { code: 'ta', label: 'தமிழ்', name: 'தமிழ்' },
+]
+
 export function Header({ lang, setLang }: { lang: number; setLang: (language: number) => void }) {
   const [menu, toggle] = useState(false)
   return (
@@ -15,12 +22,21 @@ export function Header({ lang, setLang }: { lang: number; setLang: (language: nu
           <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div className="languages">
-          {['EN', 'සිං', 'தமிழ்'].map((l, n) => (
-            <button key={l} aria-pressed={n === lang} onClick={() => setLang(n)}>
-              {l}
-            </button>
-          ))}
+        <div className="languages" role="group" aria-label="Language">
+          <div className="languageSwitch">
+            {languages.map(({ code, label, name }, index) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                aria-label={name}
+                aria-pressed={lang === index}
+                onClick={() => setLang(index)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         <a className="yellow" href="/login">
           Start free ↗
