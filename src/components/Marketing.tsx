@@ -37,6 +37,45 @@ function Team(){
  <div className="third">{agents.map(([name,info],n)=><button key={name} className="box role" aria-pressed={n===agent} onClick={()=>{select(n);start(false)}}><mark>0{n+1}</mark><h3>{name}</h3><p>{info}</p></button>)}</div>
  <div className="flex box summary"><div key={agent} className="reveal"><label>{agents[agent][0]} delivers</label><h3>{agents[agent][2]}</h3></div><button className="yellow" onClick={()=>{if(!play)select(0);start(!play)}}>{play?'Pause':'Simulate team handoff →'}</button></div></div></section>
 }
+function HeroBackdrop({paused}:{paused:boolean}){
+ const tracks=[[3,0,7,2,4],[6,8,2,5,9],[4,7,0,3,8],[2,5,9,6,1],[0,3,8,4,7],[9,6,1,2,5],[8,4,7,0,3]]
+ return <div className="heroBackdrop" aria-hidden="true" data-paused={paused}>
+  <div className="posterWall">
+   {tracks.map((ids,row)=><div className="posterTrack" key={row}>
+    {/* Two identical runs make the halfway reset seamless. */}
+    {[...ids,...ids].map((id,index)=>
+     <div className="wallAd" key={index} style={{backgroundImage:'linear-gradient(transparent 30%, #190512d9),url('+photo(id)+')'}}>
+      <span>{list[id][1]}</span>
+      <strong>{list[id][2]}</strong>
+     </div>
+    )}
+   </div>)}
+  </div>
+ </div>
+}
+
+function PricingCards(){
+ return (
+   <div className="planGrid">
+    {plans.map(([name,price,a,b],index)=>(
+     <article key={name} className="planCard" data-featured={name==='Growth'}>
+      <div className="planTop">
+       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        {Array.from({length:5},(_,bar)=><rect key={bar} x={1+bar*5.5} y={20-bar*4} width="4" height={6+bar*4} rx="1.5" fill="currentColor" opacity={bar<=index?1:.16}/>)}
+       </svg>
+       {name==='Growth'&&<span>Recommended</span>}
+      </div>
+      <h3>{name}</h3>
+      <div className="planAmount">{price}<small> / month</small></div>
+      <ul><li>{a}</li><li>{b}</li></ul>
+      <a href="/login" aria-label={'Start free with '+name}>Start free <span aria-hidden="true">↗</span></a>
+     </article>
+    ))}
+   </div>
+
+ )
+}
+
 export default function Marketing({page='home'}:{page?:'home'|'prompt'|'team'}){
  const [i,change]=useState(0),[auto,rotate]=useState(true),[lang,setLang]=useState(0),[media,show]=useState(-1),[filter,format]=useState(0),[color,paint]=useState('#ffda15'),[tag,edit]=useState(''),[menu,toggle]=useState(false)
  const home=page==='home'
@@ -53,7 +92,7 @@ export default function Marketing({page='home'}:{page?:'home'|'prompt'|'team'}){
  <nav className={menu?'open':''} onClick={()=>toggle(false)}><a href="/prompt-studio">Workflow</a><a href="/ai-team">AI Team</a><a href="/#studio">Video Studio</a><a href="/#gallery">Gallery</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav>
  <div className="languages">{['EN','සිං','தமிழ்'].map((l,n)=><button key={l} aria-pressed={n===lang} onClick={()=>setLang(n)}>{l}</button>)}</div>
  <a className="yellow" href="/login">Start free ↗</a><button className="menu" aria-label="Menu" onClick={()=>toggle(!menu)}>☰</button></div></header>
- <div className="hero"><div className="wrap">
+ <div className="hero">{home&&<HeroBackdrop paused={!auto||media>=0}/>}<div className="wrap">
  <div className="split">
  <div><span className="badge">✦ &nbsp; Built for Sri Lankan businesses</span>
  <h1>{home?intro[lang]:page==='team'?'Meet your 6-person AI marketing team':'One prompt. Your entire monthly campaign.'}<br/><em key={i}>{home?category.toLowerCase()+'.':page==='team'?'Built for Sri Lanka':'See it in action'}</em></h1>
@@ -79,7 +118,15 @@ export default function Marketing({page='home'}:{page?:'home'|'prompt'|'team'}){
  <section id="gallery" className="tint"><div className="wrap"><label>Sample gallery</label><h2>Designs & short videos for every business.</h2><div className="flex">{choices}<div className="buttons">{['All media','Designs','Reels'].map((x,n)=><button key={x} className={filter===n?'dark':'plain'} onClick={()=>format(n)}>{x}</button>)}</div></div>
  <div className="third gallery">{filter!==2&&<><Artwork i={i}/><div className="story"><b>{brand}</b><h2>{list[i][2]}</h2>{list[i][3]}</div></>}{filter!==1&&<button onClick={()=>show(i)}><Artwork i={i} reel/></button>}</div></div></section>
  <section><div className="wrap"><label>Trilingual copy</label><h2>English, සිංහල and தமிழ்.</h2><div className="third">{copy.map((x,n)=><article className="box" key={x}><label>{['English','සිංහල','தமிழ்'][n]}</label><h3>{x}</h3></article>)}</div></div></section>
- <section className="tint" id="pricing"><div className="wrap"><label>Proposed pricing · LKR</label><h2>Monthly plans in Sri Lankan Rupees.</h2><div className="prices">{plans.map(([name,price,a,b])=><article className="box" key={name}><b>{name}</b><h3>{price}</h3><p>{a}</p><p>{b}</p><a href="/login">Start free ↗</a></article>)}</div></div></section>
+ <section id="pricing" aria-labelledby="pricing-title">
+  <div className="wrap">
+   <div className="planHeading">
+    <span>Proposed pricing · LKR</span>
+    <h2 id="pricing-title">Monthly plans in Sri Lankan Rupees.</h2>
+   </div>
+   <PricingCards/>
+  </div>
+ </section>
  <section id="faq"><div className="wrap"><label>FAQ</label><h2>Questions from business owners</h2>{[['Which languages can I preview?','Switch the hero introduction and sample calls to action between English, Sinhala and Tamil.'],['Will anything be published?','No. All campaigns and approvals in this demo stay in your browser.'],['Can I buy a plan?','These are preview prices. Checkout is not enabled.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section></>}
  <footer><div className="wrap flex"><b>GrowthPilot AI</b><a href="/">Home</a><a href="/prompt-studio">Prompt Studio</a><a href="/ai-team">AI Team</a><button onClick={()=>window.scrollTo(0,0)}>Back to top ↑</button></div></footer>
  {media>=0&&<Reel i={media} close={()=>show(-1)}/>}
