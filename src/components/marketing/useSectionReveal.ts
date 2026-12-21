@@ -4,8 +4,9 @@ import { useEffect, useRef } from 'react'
 // individual items so stacked cards still enter separately on phones.
 const revealTargets = [
   ':scope > .ticker',
-  ':scope > section > .wrap > :not(.third, .planGrid, .split)',
+  ':scope > section:not(#workflow) > .wrap > :not(.third, .planGrid, .split)',
   ':scope > section > .wrap > :is(.third, .planGrid, .split) > *',
+  ':scope > #workflow li[data-stage]',
   ':scope > footer',
 ].join(', ')
 

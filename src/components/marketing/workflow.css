@@ -1,0 +1,311 @@
+#workflow {
+  --paper: var(--surface, white);
+  --line: var(--edge, #e4d7df);
+  --ink: var(--accent, #a40c49);
+  scroll-margin-top: 110px;
+}
+#workflow .flowLayout {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 6%;
+  align-items: start;
+}
+#workflow .flowIntro {
+  position: sticky;
+  top: 140px;
+}
+#workflow small {
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+#workflow h2 {
+  font-size: clamp(38px, 4.5vw, 68px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  margin: 18px 0;
+}
+#workflow h2 span {
+  color: var(--ink);
+}
+#workflow p {
+  max-width: 42ch;
+  line-height: 1.6;
+  margin: 12px 0 24px;
+}
+#workflow .flowPath {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  counter-reset: stage;
+}
+#workflow li {
+  counter-increment: stage;
+  position: relative;
+  padding: 0 0 24px 68px;
+}
+#workflow li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 44px;
+  bottom: -36px;
+  width: 2px;
+  background: var(--line);
+}
+#workflow li::after {
+  content: counter(stage, decimal-leading-zero);
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #19151d;
+  color: white;
+  font-weight: 800;
+  border: 2px solid var(--line);
+  box-sizing: border-box;
+}
+#workflow li:is(:first-child, :last-child)::after {
+  background: var(--y);
+  color: #19151d;
+  border-color: var(--y);
+}
+#workflow .flowCard {
+  padding: clamp(20px, 2.6vw, 36px);
+  background: var(--paper);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 35px #460a2709;
+  overflow-wrap: anywhere;
+}
+#workflow h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 7px 0 20px;
+}
+#workflow .flowCard a {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 14px;
+}
+#workflow .flowBrief {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+#workflow .flowBrief img {
+  width: 72px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+#workflow .flowMix,
+.flowDesigns,
+.flowKey {
+  display: flex;
+  gap: 12px;
+}
+#workflow [data-format='Post'] {
+  background: #ffdf46;
+  color: #24191d;
+}
+#workflow [data-format='Story'] {
+  background: #89e2cb;
+  color: #24191d;
+}
+#workflow [data-format='Reel'] {
+  background: #ab104a;
+  color: white;
+}
+#workflow .flowMix div {
+  flex: 1;
+  padding: 16px 4px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+}
+#workflow .flowMix b {
+  display: block;
+  font-size: 32px;
+  line-height: 1.2;
+}
+#workflow .flowDesigns {
+  align-items: center;
+  justify-content: center;
+  background: var(--muted-surface, #f7edf3);
+  border-radius: 18px;
+  padding: 20px 10px;
+}
+#workflow .flowDesigns div,
+#workflow .flowVideo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  padding: 14px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#workflow .flowDesigns div {
+  width: 55%;
+  aspect-ratio: 1;
+  rotate: -4deg;
+  box-shadow: 0 10px 24px #11081430;
+}
+#workflow .flowDesigns div + div {
+  width: 35%;
+  aspect-ratio: 9/16;
+  rotate: 5deg;
+}
+#workflow .flowDesigns strong {
+  font-size: clamp(12px, 1.2vw, 18px);
+  line-height: 1.18;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#workflow .flowDesigns span,
+#workflow .flowVideo span {
+  font-size: 11px;
+  background: #171319dc;
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-weight: 700;
+}
+#workflow .flowVideo {
+  width: 100%;
+  min-height: 240px;
+  padding: 22px;
+  font-size: 24px;
+  position: relative;
+  overflow: hidden;
+}
+#workflow .flowVideo strong {
+  animation: flowTitle 0.5s ease-out;
+}
+#workflow .flowVideo[data-playing='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--y);
+  transform-origin: left;
+  animation: flowClock 12s linear;
+}
+@keyframes flowClock {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes flowTitle {
+  from { opacity: 0; transform: translateY(12px); }
+}
+#workflow label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+#workflow input {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+}
+#workflow label:has(:checked) {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+#campaignMonth {
+  scroll-margin-top: 215px;
+}
+#workflow .flowCalendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  margin: 14px 0;
+  font-size: 13px;
+}
+#workflow .flowCalendar :where(span) {
+  background: var(--muted-surface, #f7f2f5);
+  padding: 8px 0;
+  border-radius: 9px;
+  font-weight: 700;
+}
+#workflow .flowKey {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+#workflow .flowKey i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+#campaignMonth p {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+@media (max-width: 800px), (max-height: 560px) {
+  #workflow .flowLayout {
+    display: block;
+  }
+  #workflow .flowIntro {
+    position: static;
+    margin-bottom: 36px;
+  }
+}
+@media (max-width: 540px) {
+  #workflow li {
+    padding-left: 24px;
+  }
+  #workflow li::after {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+    left: 0;
+  }
+  #workflow li:not(:last-child)::before {
+    left: 16px;
+  }
+  #workflow .flowCard {
+    padding: 20px 14px 20px 20px;
+  }
+  #workflow .flowMix,
+  .flowDesigns {
+    gap: 5px;
+  }
+  #workflow .flowDesigns div {
+    padding: 6px;
+    border-radius: 10px;
+  }
+  #workflow .flowDesigns span {
+    font-size: 9px;
+    padding: 3px;
+  }
+  #workflow .flowCalendar {
+    gap: 3px;
+  }
+  #workflow .flowVideo {
+    font-size: 18px;
+  }
+}
