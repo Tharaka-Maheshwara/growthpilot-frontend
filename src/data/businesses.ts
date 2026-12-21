@@ -1,0 +1,35 @@
+export const businesses = [
+['Restaurant','Lane 7 Kitchen','Rs. 990 lunch','Cheese kottu · Colombo 03'],
+['Pharmacy','Lakmini Pharmacy','Home delivery','Ask about delivery times'],
+['Bakery & Cake','Ape Rasa Bakery','Freshly baked daily','Ribbon cakes from Rs. 2,400'],
+['Ayurveda Spa','Sanhinda Ayurveda','A slower Sunday','Reserve your herbal spa ritual'],
+['Coffee & Café','Ceylon Roast Co.','Iced Ceylon latte','Two for Rs. 1,200'],
+['Jewellery & Gems','Serendib Sapphires','The blue collection','Book a private viewing'],
+['Fashion & Batik','Kandy Loom','Avurudu collection','Islandwide delivery'],
+['Car Rental','Ruwan Rentals','Coastal escapes','From Rs. 9,500 per day'],
+['Fish & Seafood','Diyawara Fresh Fish','Fresh from Negombo','Order before 10 AM'],
+['Bath Kade',"Amma’s Bath Kade",'Rice & curry','Lunch packets · Rs. 550'],
+['Salon & Beauty','Lanka Glow Studio','Weekend styling','Reserve your appointment'],
+['Gym & Fitness','Iron House Gym','First session free','Saturday at 8 AM'],
+['Dental Clinic','Smile Care Dental','Family appointments','Book a checkup in Kandy'],
+['Tech & Phone Repair','Kalana Tech Care','Same-day screen fix','Visit us at Liberty Plaza'],
+['Furniture','Kithul Craft','Living room collection','Visit our Moratuwa showroom'],
+['Pet Shop','Paw Corner LK','Treats for two','Weekend pet bundles'],
+['Construction','Kasun Builders','Plan your new home','Request a site visit'],
+['Real Estate','Pihituma Lands','Sunday open house','Viewings from 10 AM'],
+['Courier Service','Rapid Express LK','Colombo deliveries','Book a pickup by noon'],
+['Hotel & Villa','Galle Fort Villa','Weekend stays','15% off two nights'],
+['Academy & Tuition','Apex Learning','New term classes','Join a free trial lesson'],
+['Wedding & Events','Nelum Events','Wedding season','Reserve your date'],
+['Florist','Temple Blooms','Bouquets to your door','From Rs. 1,850'],
+['Footwear','Sky Shoes','Street collection','New colours now available'],
+['Juice Bar','Thambili Bar','Fresh juice duo','Two for Rs. 800']
+]
+export const agents=[
+['Campaign Strategist','Maps your offer to local paydays, weekends and Poya days.','Monthly calendar'],
+['Trilingual Copywriter','Writes the opening line and call to action for each audience.','Sinhala, Tamil and English captions'],
+['Brand Designer','Pairs your product photos with your colours, logo and type.','Feed posts and stories'],
+['Motion Reel Director','Cuts short vertical clips with a clear offer in the opening frame.','Vertical reel storyboard'],
+['Fact Checker','Compares prices, dates and contact details with your brief.','Review checklist'],
+['Autopilot Scheduler','Organises approved content by channel and time.','Publishing queue']
+]

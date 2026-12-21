@@ -1,0 +1,25 @@
+{
+  "name": "growthpilot-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "tsc --noEmit",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3220",
+    "dev": "next dev --webpack -H 127.0.0.1 -p 3220"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}
