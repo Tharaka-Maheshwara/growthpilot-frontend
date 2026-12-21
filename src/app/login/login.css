@@ -1,0 +1,40 @@
+.loginPanel nav {
+  display: flex;
+  padding: 4px;
+  background: #9675901a;
+  border-radius: 16px;
+}
+.loginPanel nav a {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.loginPanel nav a[aria-current] { background: #ffda15; color: #171319 !important }
+.loginPanel h1 { margin-top: 28px }
+.loginPanel .offlineNote { background: #bc728722; border-radius: 14px; padding: 16px; margin-bottom: 20px }
+.loginPanel .offlineNote p { margin: 5px 0 10px }
+.loginPanel fieldset { padding: 0; border: 0; margin: 0; min-width: 0 }
+.loginPanel fieldset > button { margin: 18px 0 0 }
+.loginPanel .passwordField { position: relative }
+.loginPanel .passwordField input { padding-right: 78px; margin-bottom: 8px }
+.loginPanel .passwordField button {
+  position: absolute;
+  top: 8px;
+  right: 3px;
+  margin: 0;
+  width: 70px;
+  background: transparent;
+  color: var(--accent, #a71150) !important;
+  font-size: 14px;
+}
+.loginPanel .googleSignIn {
+  background: var(--surface, white);
+  color: var(--text, #171319) !important;
+  border: 1px solid #997c9066;
+}
+.loginDivider { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 14px }
+.loginDivider::before, .loginDivider::after { content: ''; height: 1px; background: #997c9055; flex: 1 }
+.loginPanel .accessLinks { margin-top: 8px; font-size: 14px }
+.loginPanel :focus-visible { outline: 3px solid var(--accent, #a71150); outline-offset: 2px }

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { AccessDialog } from '../auth/AccessDialog'
 import { ThemeToggle } from '../theme/ThemeToggle'
 
 const languages = [
@@ -52,9 +53,7 @@ export function Header({ lang, setLang }: { lang: number; setLang: (language: nu
             ))}
           </div>
         </div>
-        <a className="yellow" href="/login">
-          Sign in →
-        </a>
+        <AccessDialog />
 
       </div>
     </header>

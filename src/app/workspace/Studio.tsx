@@ -4,6 +4,7 @@ import {useEffect,useState} from 'react'
 
 type Studio = {
   email:string
+  businessName?:string
   workspace:{name:string}|null
   drafts:{id:string,headline:string,offer:string}[]
 }
@@ -54,7 +55,7 @@ export default function Workspace(){
         ) : (
           <>
             <p>Enter your business name to start saving drafts and managing your social accounts.</p>
-            <label>Business name<input name="name" required maxLength={80} autoComplete="organization" placeholder="Your business name" /></label>
+            <label>Business name<input name="name" defaultValue={studio.businessName} required maxLength={80} autoComplete="organization" placeholder="Your business name" /></label>
           </>
         )}
         <button>{studio.workspace ? 'Save private draft' : 'Create my workspace →'}</button>
@@ -69,7 +70,14 @@ export default function Workspace(){
         </section>
       )}
       <hr />
-      <form action="/api/logout" method="post"><button>Sign out</button></form>
+      <form action="/api/logout" method="post">
+        <button name="scope" value="local">Sign out on this device</button>
+        <details>
+          <summary>Other devices</summary>
+          <p>End your sessions on all devices. Other devices may stay signed in until their current access expires.</p>
+          <button name="scope" value="global">Sign out on all devices</button>
+        </details>
+      </form>
     </div>
   )
 }

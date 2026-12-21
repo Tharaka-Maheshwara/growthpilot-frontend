@@ -1,0 +1,165 @@
+body:has(.accessDialog[open]) {
+  overflow: hidden;
+}
+.accessDialog {
+  color-scheme: dark;
+  color: #faf9fb;
+  background: #1d1c20;
+  border: 1px solid #ffffff26;
+  border-radius: 26px;
+  width: min(432px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 24px 90px #10081966;
+  font:
+    15px/1.45 Inter,
+    Arial,
+    sans-serif;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.accessDialog::backdrop {
+  background: #10091199;
+  backdrop-filter: blur(3px);
+}
+.accessBody {
+  position: relative;
+  padding: clamp(20px, 5vw, 28px);
+}
+.accessDialog h2 {
+  font:
+    800 26px/1.2 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0 35px 6px 0;
+}
+.accessDialog p {
+  color: #c6c1cb;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.accessDialog fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.accessDialog label {
+  display: block;
+  font:
+    650 13px/1.5 Inter,
+    Arial,
+    sans-serif;
+  color: #dedbe2;
+}
+.accessDialog input:not([type='checkbox']) {
+  display: block;
+  color: white;
+  background: #28272c;
+  padding: 13px;
+  min-height: 48px;
+  margin: 5px 0 14px;
+  border: 1px solid #48464c;
+  font:
+    16px/1.4 Inter,
+    Arial,
+    sans-serif;
+}
+.accessDialog input::placeholder {
+  color: #aaa5b0;
+}
+.accessDialog :focus-visible {
+  outline: 2px solid #5caaff;
+  outline-offset: 2px;
+}
+.accessDialog button,
+.accessDialog a {
+  color: #82bfff;
+  background: transparent;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font:
+    650 14px/1.45 Inter,
+    Arial,
+    sans-serif;
+}
+.accessDialog button:hover,
+.accessDialog a:hover {
+  text-decoration: underline;
+}
+.accessDialog .accessClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  color: #ccc;
+  font: 24px Arial;
+}
+.accessDialog .accessSubmit {
+  width: 100%;
+  min-height: 50px;
+  margin: 2px 0 12px;
+  border-radius: 32px;
+  color: white;
+  background: #0968ce;
+  font-size: 16px;
+}
+.accessDialog .accessSubmit:enabled:hover {
+  background: #0759b4;
+  text-decoration: none;
+}
+.accessDialog .accessSwitch,
+.accessDialog .accessOffline {
+  text-align: center;
+  color: #c6c1cb;
+  font-size: 13px;
+}
+.accessDialog .accessSwitch a {
+  display: block;
+  margin-top: 9px;
+}
+.accessDialog .accessOffline {
+  margin: 2px 0 10px;
+}
+.accessDialog details {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.accessDialog summary {
+  cursor: pointer;
+  color: #95c8ff;
+  padding: 5px 0;
+}
+.accessDialog label.checkLine {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-weight: 450;
+  margin: 14px 0;
+}
+.accessDialog input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0;
+  flex: none;
+  accent-color: #0968ce;
+}
+.accessDialog [role='alert'] {
+  color: #ffb9c9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accessDialog[open] {
+    animation: accessOpen 0.22s ease-out;
+  }
+  @keyframes accessOpen {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+}
