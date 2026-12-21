@@ -1,0 +1,81 @@
+.accountBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+main:has(.gp) > .accountBar { display: none }
+
+button.themeToggle, .gp button.themeToggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid #8887;
+  border-radius: 50%;
+  color: inherit;
+}
+button.themeToggle:hover, .gp button.themeToggle:hover { color: #18131a; background: #ffda15 }
+.themeToggle svg {
+  display: block;
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.themeToggle span span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.themeToggle .sun, html[data-theme=dark] .themeToggle .moon { display: none }
+html[data-theme=dark] .themeToggle .sun { display: block }
+.gp header .languages { gap: 10px }
+@media (min-width: 1051px) and (max-width: 1270px) {
+  .gp header .wrap.flex { gap: 8px; width: 96% }
+  .gp header .wrap nav { gap: 10px; font-size: 13px }
+}
+
+html[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #111015;
+  --muted-surface: #19171e;
+  --surface: #24212a;
+  --edge: #443e4b;
+  --text: #faf7fc;
+  --accent: #ff92bd;
+}
+html[data-theme=dark] body { background: var(--canvas); color: var(--text) }
+html[data-theme=dark] main:not(:has(.gp)) {
+  background: var(--muted-surface);
+  box-shadow: 0 20px 65px #0005;
+}
+html[data-theme=dark] .accountBar a,
+html[data-theme=dark] main:not(:has(.gp)) a { color: var(--accent) }
+html[data-theme=dark] main:not(:has(.gp)) :is(article, aside, input, hr) {
+  background: var(--surface);
+  border-color: var(--edge);
+}
+html[data-theme=dark] main:not(:has(.gp)) button:not(.themeToggle) { color: #151317 }
+
+html[data-theme=dark] .gp {
+  --m: var(--accent);
+  color: var(--text);
+}
+html[data-theme=dark] .gp .hero { background: linear-gradient(115deg,#691435,#260e20) }
+html[data-theme=dark] .gp .tint { background: var(--muted-surface) }
+html[data-theme=dark] .gp label { color: var(--accent) }
+html[data-theme=dark] .gp :is(.box, .step, details, .plain, select, input:not([type=checkbox]), .planCard[data-featured=false]) {
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--text);
+}
+html[data-theme=dark] .gp :is(.role,.step)[aria-pressed=true],
+html[data-theme=dark] .gp .dark { background: #ffda15; color: #151317 }
+html[data-theme=dark] .gp .days span:not(.gold,.pink) { background: #38333f }
+html[data-theme=dark] .gp .days .gold { color: #151317 }
+html[data-theme=dark] .gp #pricing { background: linear-gradient(#211822,var(--canvas)) }
+html[data-theme=dark] .gp .planCard[data-featured=true] { border-color: var(--y) }
+html[data-theme=dark] .gp .planCard[data-featured=false] a { border-color: #696071 }
+html[data-theme=dark] .gp .planGrid .planCard[data-featured=false]:hover { border-color: var(--accent) }
