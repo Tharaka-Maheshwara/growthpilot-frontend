@@ -170,3 +170,18 @@ main:has(.gp){padding:0;max-width:none;box-shadow:none;background:none}main:has(
   .gp header nav { gap:12px }
   .gp .languageSwitch button { min-width:40px; padding:0 6px; font-size:14px }
 }
+
+
+/* Reveal content without shifting section backgrounds or anchor positions. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gp > [data-reveal] > .wrap,
+  .gp > .ticker[data-reveal] {
+    transition:opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .gp > [data-reveal="pending"]:not(:focus-within, :target) > .wrap,
+  .gp > .ticker[data-reveal="pending"] {
+    opacity:0;
+    transform:translateY(24px);
+  }
+}

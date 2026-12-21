@@ -11,6 +11,7 @@ import { Pricing } from './marketing/Pricing'
 import { Reel } from './marketing/Reel'
 import { VideoStudio, CampaignChecklist, LanguageSamples, Faq } from './marketing/HomeSections'
 import { intro, desc } from './marketing/content'
+import { useSectionReveal } from './marketing/useSectionReveal'
 import './marketing.css'
 
 export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' | 'team' }) {
@@ -21,6 +22,7 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
   const [color, paint] = useState('#ffda15')
   const [tag, edit] = useState('')
   const home = page === 'home'
+  const marketingRoot = useSectionReveal(page, i)
   function pick(n: number) {
     change(n)
     rotate(false)
@@ -45,7 +47,7 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
     </select>
   )
   return (
-    <div className="gp">
+    <div className="gp" ref={marketingRoot}>
       <Header lang={lang} setLang={setLang} />
       <div className="hero">
         {home && <HeroBackdrop paused={!auto || media >= 0} />}
