@@ -1,10 +1,11 @@
+import Script from 'next/script'
 import { ThemeToggle } from '../components/theme/ThemeToggle'
 import './style.css'
 import '../components/theme/theme.css'
 
 export const metadata = { title: 'GrowthPilot AI | Marketing Studio' }
 
-// Apply the saved preference before the body paints.
+// Apply the saved preference before React hydrates the page.
 const initializeTheme = `
   (() => {
     const root = document.documentElement
@@ -24,10 +25,10 @@ const initializeTheme = `
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
-      </head>
       <body>
+        <Script id="growthpilot-theme" strategy="beforeInteractive">
+          {initializeTheme}
+        </Script>
         <main>
           <div className="accountBar">
             <a href="/">↖ GrowthPilot</a>
