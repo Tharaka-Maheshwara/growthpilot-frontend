@@ -174,7 +174,7 @@ export function Workflow({ business, brief, caption, stale }: WorkflowProps) {
                 ))}
               </div>
               {stale ? (
-                <a href="#prompt">Generate the updated plan ↑</a>
+                <a href="#prompt">Update your offer ↑</a>
               ) : (
                 <button className="yellow" disabled={approved} onClick={() => setApproved(true)}>
                   {approved ? '✓ Draft approved' : 'Approve sample month →'}

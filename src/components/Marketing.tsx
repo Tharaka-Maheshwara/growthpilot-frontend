@@ -13,6 +13,7 @@ import { VideoStudio, CampaignChecklist, LanguageSamples, Faq } from './marketin
 import { intro, desc } from './marketing/content'
 import { useSectionReveal } from './marketing/useSectionReveal'
 import './marketing.css'
+import './marketing/navigation.css'
 
 export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' | 'team' }) {
   const [i, change] = useState(0)
@@ -48,6 +49,7 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
   )
   return (
     <div className="gp" ref={marketingRoot}>
+      <a className="skipContent" href={page === 'team' ? '#team' : '#prompt'}>Skip to main content</a>
       <Header lang={lang} setLang={setLang} />
       <div className="hero">
         {home && <HeroBackdrop paused={!auto || media >= 0} />}
@@ -60,30 +62,30 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
                   ? intro[lang]
                   : page === 'team'
                     ? 'Meet your 6-person AI marketing team'
-                    : 'One prompt. Your entire monthly campaign.'}
+                    : 'Plan a month of posts.'}
                 <br />
                 <em key={i}>
                   {home
                     ? category.toLowerCase() + '.'
                     : page === 'team'
                       ? 'Built for Sri Lanka'
-                      : 'See it in action'}
+                      : 'Try it below'}
                 </em>
               </h1>
               <p>{desc[lang]}</p>
               <div className="buttons">
                 <a
                   className="yellow"
-                  href={home ? '/login' : page === 'team' ? '#team' : '#prompt'}
+                  href={page === 'team' ? '#team' : '#prompt'}
                 >
                   {home
-                    ? 'Start free →'
+                    ? 'Try a sample plan ↓'
                     : page === 'team'
                       ? 'Explore specialists ↓'
-                      : 'Try a brief ↓'}
+                      : 'Create a sample ↓'}
                 </a>
                 <button className="dark" onClick={() => show(i)}>
-                  ▶ &nbsp; Watch reel
+                  ▶ &nbsp; Watch a sample
                 </button>
               </div>
               <small>
@@ -135,11 +137,12 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
           {home && (
             <div className="categories">
               <div className="flex">
-                <b>Preview your business</b>
+                <b>Choose your business type</b>
                 <button onClick={() => rotate(!auto)}>
                   {i + 1} / {list.length} &nbsp; {auto ? 'Ⅱ Pause' : '▶ Rotate'}
                 </button>
               </div>
+              <div className="categoryPicker">{choices}</div>
               <div className="chips">
                 {list.map(([name], n) => (
                   <button key={name} aria-pressed={n === i} onClick={() => pick(n)}>
@@ -192,10 +195,12 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
           <section className="tint">
             <div className="wrap split">
               <div>
-                <label>Graphic design editor · Demo</label>
-                <h2>Make the offer yours.</h2>
+                <label>Post designer · Preview</label>
+                <h2>Customize a sample post</h2>
+                <p>Choose a business, edit the offer and pick a colour. The preview updates as you type.</p>
                 {choices}
-                <input
+                <label htmlFor="offer-text">Offer text (up to 36 characters)</label>
+                <input id="offer-text"
                   placeholder={list[i][2]}
                   aria-label="Offer badge"
                   value={tag}
@@ -206,7 +211,7 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
                 <div className="buttons">
                   {['#ffda15', '#ff97bc', '#79edce'].map((c) => (
                     <button
-                      aria-label={'Accent ' + c}
+                      aria-pressed={color === c} aria-label={c === '#ffda15' ? 'Yellow' : c === '#ff97bc' ? 'Pink' : 'Mint'}
                       style={{ background: c }}
                       className="swatch"
                       key={c}
@@ -232,7 +237,9 @@ export default function Marketing({ page = 'home' }: { page?: 'home' | 'prompt' 
         <div className="wrap flex">
           <b>GrowthPilot AI</b>
           <a href="/">Home</a>
-          <a href="/prompt-studio">Prompt Studio</a>
+          <a href="/#faq">Help</a>
+          <a href="/social">Social accounts</a>
+          <a href="/prompt-studio">Plan content</a>
           <a href="/ai-team">AI Team</a>
           <button onClick={() => window.scrollTo(0, 0)}>Back to top ↑</button>
         </div>

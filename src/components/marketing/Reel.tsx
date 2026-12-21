@@ -11,7 +11,7 @@ export function Reel({ i, close }: { i: number; close: () => void }) {
   }, [paused])
   return (
     <dialog
-      className="reelDialog"
+      className="reelDialog" aria-label="Sample video"
       ref={(d) => {
         if (d && !d.open) d.showModal()
       }}
@@ -26,7 +26,7 @@ export function Reel({ i, close }: { i: number; close: () => void }) {
           </strong>
         </div>
       </div>
-      <progress max={120} value={tick} />
+      <progress aria-label="Video progress" max={120} value={tick} />
       <div className="flex">
         <button onClick={() => pause(!paused)}>{paused ? 'Play' : 'Pause'}</button>
         <button onClick={close}>Close ×</button>

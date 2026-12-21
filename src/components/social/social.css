@@ -1,0 +1,82 @@
+.socialHub {
+  margin: 28px 0;
+  padding: 20px 0;
+  border-block: 1px solid #997c9038;
+}
+.socialHub :is(.socialTitle, .socialControls, .socialRow) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.socialHub h2 { margin: 0; font-size: 25px; letter-spacing: -1px }
+.socialHub h3 { margin: 24px 0 8px; font-size: 15px }
+.socialHub label { display: block; margin: 20px 0 6px; font-size: 14px }
+.socialHub button { width: auto; margin: 0; font-size: 14px; padding: 12px 14px }
+.socialControls select {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  border-radius: 12px;
+  border: 1px solid #997c9070;
+}
+.socialRow { border-top: 1px solid #997c9038; padding: 14px 0 }
+.socialHub .socialRow > span {
+  background: #321c2c;
+  color: #ffda15;
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: bold;
+}
+.socialRow div { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.socialRow small { display: block }
+.socialHub :is(.socialRow, .socialTitle) button {
+  color: var(--accent, #a71150) !important;
+  background: transparent;
+  border: 1px solid #997c9040;
+}
+.socialHub .socialRow button:hover { border-color: currentColor }
+.socialHub [role=status]:empty { display: none }
+@media (max-width: 510px) {
+  .socialHub .socialControls { align-items: stretch; flex-direction: column }
+  .socialHub .socialRow { flex-wrap: wrap }
+  .socialRow div { min-width: 110px }
+  .socialRow button { width: 100% }
+}
+
+.socialHub .socialGuide {
+  padding: 16px;
+  background: var(--surface, #f6ecee);
+  border-radius: 16px;
+  margin-block: 18px;
+}
+.socialGuide > strong { display: block; margin-bottom: 4px }
+.socialGuide ol { padding-left: 22px }
+.socialGuide li + li { margin-top: 8px }
+.socialHub .socialHint, .socialHub [role=status] { font-size: 14px }
+.socialHub summary { cursor: pointer; font-weight: bold; padding: 14px 0 }
+.socialHub details { border-top: 1px solid #997c9038 }
+.socialHub dialog {
+  width: min(400px, 92vw);
+  padding: 24px;
+  border: 1px solid #997c9055;
+  border-radius: 22px;
+  color: inherit;
+  background: var(--surface, #fffaf6);
+  overflow-wrap: anywhere;
+}
+.socialHub dialog::backdrop { background: #130e1aad }
+.socialHub dialog h3 { margin: 0; font-size: 21px }
+.socialHub dialog .socialRemove { color: white !important; background: #a71150 }
+.socialHub button, .socialHub select { min-height: 44px }
+.socialHub :focus-visible { outline: 3px solid var(--accent, #9c1750); outline-offset: 3px }
+@media (max-width: 510px) {
+  .socialHub .socialTitle { flex-wrap: wrap }
+  .socialHub .socialControls button { width: 100% }
+}
+
+.connectSteps { padding-left: 24px; margin: 24px 0 }
+.connectSteps li { margin-bottom: 12px; padding-left: 6px }
+.connectSteps li::marker { font-weight: bold; color: var(--accent, #a71150) }
+#social-accounts { scroll-margin-top: 20px }

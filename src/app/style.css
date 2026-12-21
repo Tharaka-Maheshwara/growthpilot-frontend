@@ -2,3 +2,27 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(130deg,#ca2366,#84103f);color:#231520;font:16px/1.55 Arial;min-height:100vh;padding:7vh 5vw}
 main{max-width:580px;margin:auto;background:#fffaf6;padding:clamp(24px,5vw,52px);border-radius:28px;box-shadow:0 22px 80px #44001c55}
 a,h1,h2,button,label{font-family:Studio,Arial;font-weight:bold}a{color:#a71150;text-decoration:none}h1{font-size:38px;line-height:1.1;letter-spacing:-2px}h2{font-size:20px}input,button{width:100%;padding:14px;border-radius:12px;font-size:16px;margin:6px 0 18px;border:1px solid #dfd5db}button{cursor:pointer;background:#ffd923;border:0}button:hover{background:#ffc923}button:disabled{opacity:.5;cursor:default}article,aside{background:#f3eae4;border-radius:14px;padding:16px;margin:14px 0;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #dfd5db}small{overflow-wrap:anywhere}
+
+.workspaceContent { overflow-wrap: anywhere }
+.workspaceContent nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.workspaceContent nav a {
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid #9e778b63;
+  font-size: 14px;
+}
+.workspaceContent :is(section,form) { scroll-margin-top: 20px }
+.workspaceContent nav a:hover { text-decoration: underline }
+.accessPanel .practiceLink { display: block; text-align: center; padding: 14px }
+main:not(:has(.gp)) :is(button, input, select) { min-height: 44px }
+main:not(:has(.gp)) h1 { overflow-wrap: anywhere }
+@media(max-width:540px) {
+  body:not(:has(.gp)) { padding: 16px 10px }
+  main:not(:has(.gp)) { padding: 20px; border-radius: 22px }
+  .workspaceContent h1 { font-size: 30px }
+}

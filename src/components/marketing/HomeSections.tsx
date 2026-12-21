@@ -5,8 +5,9 @@ export function VideoStudio({ show }: { show: (index: number) => void }) {
   return (
     <section id="studio">
       <div className="wrap">
-        <label>Video production studio · Motion previews</label>
-        <h2>Reels, TikToks & WhatsApp Status.</h2>
+        <label>Video examples</label>
+        <h2>Watch a 12-second video</h2>
+        <p>Select a preview to play, pause or replay it.</p>
         <div className="third">
           {[4, 0, 6].map((n) => (
             <button key={n} onClick={() => show(n)}>
@@ -24,12 +25,12 @@ export function CampaignChecklist({ i }: { i: number }) {
     <section>
       <div className="wrap split">
         <div>
-          <label>Marketing autopilot · Demo checklist</label>
+          <label>Your monthly checklist</label>
           <h2>Ready for this month?</h2>
           {['Choose your offer', 'Prepare WhatsApp quick replies', 'Review your campaign'].map(
             (x) => (
               <p key={x}>
-                <input type="checkbox" /> {x}
+                <label className="taskCheck"><input type="checkbox" /> {x}</label>
               </p>
             ),
           )}
@@ -51,7 +52,7 @@ export function LanguageSamples() {
   return (
     <section>
       <div className="wrap">
-        <label>Trilingual copy</label>
+        <label>Sample captions</label>
         <h2>English, සිංහල and தமிழ்.</h2>
         <div className="third">
           {copy.map((x, n) => (
@@ -70,8 +71,10 @@ export function Faq() {
     <section id="faq">
       <div className="wrap">
         <label>FAQ</label>
-        <h2>Questions from business owners</h2>
+        <h2>How can we help?</h2>
         {[
+          ['Where should I start?', 'Choose a business type and select Try a sample plan. Enter an offer and select Preview my plan.'],
+          ['How do I connect an account?', 'Open Social accounts in the menu. You can practice first. Real connections require a workspace and your permission.'],
           [
             'Which languages can I preview?',
             'Switch the hero introduction and sample calls to action between English, Sinhala and Tamil.',

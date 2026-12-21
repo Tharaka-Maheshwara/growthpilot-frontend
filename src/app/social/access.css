@@ -1,0 +1,25 @@
+.accessPanel { margin-top: 30px; overflow-wrap: anywhere }
+.accessPanel h1 { font-size: clamp(30px, 5vw, 42px); margin: 14px 0; letter-spacing: -.045em }
+.accessBadge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #cc28641a;
+  color: var(--accent, #97134b);
+  font: 700 13px/1.4 Arial, sans-serif;
+}
+.accessPanel p { margin: 14px 0 22px }
+main .accessPanel a.accessAction {
+  display: block;
+  padding: 15px;
+  text-align: center;
+  border-radius: 14px;
+  background: #ffda15;
+  color: #171319 !important;
+}
+.accessPanel a:hover { text-decoration: underline }
+.accessLinks { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 18px; gap: 12px }
+.accessLinks a { padding: 10px 0 }
+.accessPanel .socialHub { margin: 16px 0; padding: 8px 0 }
+.accessPanel .socialTitle { display: none }
+.accessPanel .socialGuide { margin-top: 8px }

@@ -30,14 +30,14 @@ function PricingCards() {
           <h3>{name}</h3>
           <div className="planAmount">
             {price}
-            <small> / month</small>
+            {price !== 'Free' && <small> / month</small>}
           </div>
           <ul>
             <li>{firstBenefit}</li>
             <li>{secondBenefit}</li>
           </ul>
-          <a href="/login" aria-label={'Start free with ' + name}>
-            Start free <span aria-hidden="true">↗</span>
+          <a href="#prompt" aria-label={'Try the sample planner from ' + name}>
+            Try the demo <span aria-hidden="true">↗</span>
           </a>
         </article>
       ))}
@@ -50,7 +50,8 @@ export function Pricing() {
       <div className="wrap">
         <div className="planHeading">
           <span>Proposed pricing · LKR</span>
-          <h2 id="pricing-title">Monthly plans in Sri Lankan Rupees.</h2>
+          <h2 id="pricing-title">Compare monthly plans</h2>
+          <p>Prices are in Sri Lankan rupees. These plans are a preview. No payment is required.</p>
         </div>
         <PricingCards />
       </div>

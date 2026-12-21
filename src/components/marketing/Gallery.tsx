@@ -16,12 +16,13 @@ export function Gallery({
     <section id="gallery" className="tint">
       <div className="wrap">
         <label>Sample gallery</label>
-        <h2>Designs & short videos for every business.</h2>
+        <h2>Find examples for your business</h2>
+        <p>Choose your business type and filter by format. Select a Reel to play it.</p>
         <div className="flex">
           {choices}
           <div className="buttons">
             {['All media', 'Designs', 'Reels'].map((x, n) => (
-              <button key={x} className={filter === n ? 'dark' : 'plain'} onClick={() => format(n)}>
+              <button aria-pressed={filter === n} key={x} className={filter === n ? 'dark' : 'plain'} onClick={() => format(n)}>
                 {x}
               </button>
             ))}
@@ -39,7 +40,7 @@ export function Gallery({
             </>
           )}
           {filter !== 1 && (
-            <button onClick={() => show(i)}>
+            <button aria-label={"Play sample Reel for " + brand} onClick={() => show(i)}>
               <Artwork i={i} reel />
             </button>
           )}

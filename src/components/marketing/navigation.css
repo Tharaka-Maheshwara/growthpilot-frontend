@@ -1,0 +1,69 @@
+.gp .skipContent {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 20;
+  background: var(--y);
+  color: var(--d);
+  padding: 12px;
+  border-radius: 8px;
+}
+.gp .skipContent:focus { top: 10px }
+.gp :is(a, button, input, select, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.gp .categoryPicker { display: none }
+.gp .taskCheck { display: flex; gap: 10px; align-items: center; cursor: pointer; font-size: 16px }
+.gp .taskCheck input { width: 21px; height: 21px; margin: 0; accent-color: var(--m) }
+.gp .taskCheck:has(:checked) { text-decoration: line-through }
+.gp .wrap > h2 + p { margin: -6px 0 28px; max-width: 64ch; font-size: 17px }
+.gp #pricing .planHeading p { margin: 16px auto; max-width: 60ch }
+.gp #prompt .panel > label { margin-bottom: 8px }
+.gp #prompt .panel > small { display: block; margin-top: 15px }
+.gp #prompt .panel .yellow { white-space: nowrap }
+.gp .hero .buttons { flex-wrap: wrap }
+.gp footer .wrap { flex-wrap: wrap }
+.gp footer .wrap :is(a,button) { padding: 10px 0 }
+.gp #faq summary { padding-block: 8px }
+.gp #faq details p { max-width: 70ch }
+.gp :is(section, .hero) :is(select, input:not([type=checkbox])) { font-size: 16px }
+.gp .swatch { min-width: 44px; min-height: 44px }
+@media(max-width:1220px) {
+  .gp .menu { min-width: 42px; min-height: 44px }
+  .gp header .wrap.flex nav.open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 12px 4.5%;
+    max-height: 65dvh;
+    overflow-y: auto;
+    box-shadow: 0 18px 24px #10061533;
+  }
+  .gp header nav.open a { padding: 12px 8px; font-size: 15px; border-radius: 8px }
+  .gp header nav.open a:hover { background: #ffffff19 }
+}
+@media(max-width:760px) {
+  .gp .categories .chips { display: none }
+  .gp .categoryPicker { display: block; margin-top: 12px }
+  .gp .categoryPicker select { width: 100%; margin: 0 }
+  .gp section { scroll-margin-top: 138px }
+  .gp #pricing, .gp #workflow { scroll-margin-top: 138px }
+  .gp .buttons, .gp .chips { flex-wrap: wrap }
+  .gp #prompt .panel .flex > * { width: 100% }
+  .gp #prompt .panel .chips button { min-height: 44px }
+  .gp #gallery .buttons { gap: 5px }
+  .gp #gallery .buttons button { padding: 12px; font-size: 14px }
+  .gp .hero .buttons { gap: 8px }
+  .gp .hero .buttons > * { font-size: 14px; padding: 13px 16px }
+  .gp header .wrap.flex { gap: 6px }
+  .gp header .logo { margin-right: auto }
+  .gp .hero h1 { overflow-wrap: anywhere }
+  .gp footer .wrap.flex { display: grid; grid-template-columns: 1fr 1fr; text-align: left }
+  .gp footer b { grid-column: 1 / -1 }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.gp) { scroll-behavior: auto }
+}
+
+.gp header .menu { order: 3 }

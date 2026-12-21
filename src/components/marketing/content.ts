@@ -1,7 +1,7 @@
 export const photo = (i: number) => '/studio/' + i + '.jpg'
 export const intro = [
   'Your entire marketing team for your',
-  'ඔබේ ව්‍යාපාරයට අලෙවිකරණ කණ්ඩායමක්',
+  'ඔබේ ව්‍යාපාරයෙහි අලෙවිකරණ සහයකයා',
   'உங்கள் வணிகத்திற்கான சந்தைப்படுத்தல் குழு',
 ]
 export const desc = [

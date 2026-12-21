@@ -15,7 +15,8 @@ export function Team() {
     <section id="team">
       <div className="wrap">
         <label>6 specialists, one brief</label>
-        <h2>Who does the work behind your brand?</h2>
+        <h2>Meet your AI team</h2>
+        <p>Choose a specialist to see their part in your campaign, or play the full walkthrough.</p>
         <div className="third">
           {agents.map(([name, info], n) => (
             <button
@@ -33,7 +34,7 @@ export function Team() {
             </button>
           ))}
         </div>
-        <div className="flex box summary">
+        <div className="flex box summary" aria-live="polite">
           <div key={agent} className="reveal">
             <label>{agents[agent][0]} delivers</label>
             <h3>{agents[agent][2]}</h3>
@@ -45,7 +46,7 @@ export function Team() {
               start(!play)
             }}
           >
-            {play ? 'Pause' : 'Simulate team handoff →'}
+            {play ? 'Pause' : 'Play walkthrough →'}
           </button>
         </div>
       </div>

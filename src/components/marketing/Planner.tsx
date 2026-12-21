@@ -12,12 +12,13 @@ export function Planner({ i, lang }: { i: number; lang: number }) {
     <>
       <section id="prompt">
         <div className="wrap">
-          <label>Interactive AI prompt · sample</label>
+          <label>Try it without signing in</label>
           <h2>
-            Tell GrowthPilot once.
+            What would you like
             <br />
-            Plan your entire month.
+            to promote?
           </h2>
+          <p>Describe one offer or choose an example. You’ll see a sample month of posts and videos. Nothing will be published.</p>
           <form
             className="panel"
             onSubmit={(e) => {
@@ -28,9 +29,10 @@ export function Planner({ i, lang }: { i: number; lang: number }) {
               }
             }}
           >
+            <label htmlFor="campaign-offer">Your offer</label>
             <div className="flex">
               <input
-                aria-label="Campaign offer"
+                id="campaign-offer"
                 required
                 maxLength={150}
                 value={brief}
@@ -38,8 +40,9 @@ export function Planner({ i, lang }: { i: number; lang: number }) {
                   setBrief(e.target.value)
                 }}
               />
-              <button className="yellow">Generate plan →</button>
+              <button className="yellow" disabled={!brief.trim()}>Preview my plan ↓</button>
             </div>
+            <small>Try an example</small>
             <div className="chips">
               {[0, 2, 4, 19].map((n) => (
                 <button
@@ -56,9 +59,9 @@ export function Planner({ i, lang }: { i: number; lang: number }) {
             </div>
             <div key={done} className="third reveal" aria-live="polite">
               {[
-                ['01 / Strategy', '19 pieces built around ' + done],
-                ['02 / Opening line', done + ' — ' + copy[lang]],
-                ['03 / Review', 'Confirm the price and availability with the owner.'],
+                ['1. Content plan', '19 pieces built around ' + done],
+                ['2. Sample caption', done + ' — ' + copy[lang]],
+                ['3. Before sharing', 'Confirm the price and availability with the owner.'],
               ].map(([t, v]) => (
                 <div key={t}>
                   <b>{t}</b>
