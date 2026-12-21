@@ -172,16 +172,9 @@ main:has(.gp){padding:0;max-width:none;box-shadow:none;background:none}main:has(
 }
 
 
-/* Reveal content without shifting section backgrounds or anchor positions. */
+/* Focused controls and deep links remain accessible while the observer catches up. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .gp > [data-reveal] > .wrap,
-  .gp > .ticker[data-reveal] {
-    transition:opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1);
-  }
-
-  .gp > [data-reveal="pending"]:not(:focus-within, :target) > .wrap,
-  .gp > .ticker[data-reveal="pending"] {
-    opacity:0;
-    transform:translateY(24px);
+  .gp [data-reveal="pending"]:not(:focus-within, :target, :target *) {
+    opacity: 0;
   }
 }

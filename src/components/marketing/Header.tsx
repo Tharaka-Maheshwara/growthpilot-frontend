@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ThemeToggle } from '../theme/ThemeToggle'
 
 const languages = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -22,8 +23,9 @@ export function Header({ lang, setLang }: { lang: number; setLang: (language: nu
           <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div className="languages" role="group" aria-label="Language">
-          <div className="languageSwitch">
+        <div className="languages">
+          <ThemeToggle />
+          <div className="languageSwitch" role="group" aria-label="Language">
             {languages.map(({ code, label, name }, index) => (
               <button
                 key={code}

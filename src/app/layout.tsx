@@ -1,6 +1,41 @@
+import { ThemeToggle } from '../components/theme/ThemeToggle'
 import './style.css'
-export const metadata={title:'GrowthPilot AI | Marketing Studio'}
-export default function Layout({children}:{children:React.ReactNode}){
- return <html lang="en"><body><main><a href="/">↖ GrowthPilot</a>{children}</main></body></html>
-}
+import '../components/theme/theme.css'
 
+export const metadata = { title: 'GrowthPilot AI | Marketing Studio' }
+
+// Apply the saved preference before the body paints.
+const initializeTheme = `
+  (() => {
+    const root = document.documentElement
+    const system = matchMedia('(prefers-color-scheme: dark)')
+    function applyTheme() {
+      let saved
+      try { saved = localStorage.getItem('growthpilot.theme') } catch {}
+      root.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved : system.matches ? 'dark' : 'light'
+    }
+    applyTheme()
+    system.addEventListener('change', applyTheme)
+    window.addEventListener('storage', applyTheme)
+  })()
+`
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
+      <body>
+        <main>
+          <div className="accountBar">
+            <a href="/">↖ GrowthPilot</a>
+            <ThemeToggle />
+          </div>
+          {children}
+        </main>
+      </body>
+    </html>
+  )
+}
