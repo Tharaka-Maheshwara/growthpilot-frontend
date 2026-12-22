@@ -11,14 +11,35 @@ type Studio = {
 export default function Workspace(){
   const [studio,setStudio]=useState<Studio>()
   const [error,setError]=useState(false)
-  useEffect(()=>{
-    setError(location.search.includes('error=1'))
-    fetch('/api/workspace',{cache:'no-store'}).then(async response=>{
-      if([401,503].includes(response.status)) return location.replace('/login')
-      if(!response.ok) throw Error()
-      setStudio(await response.json())
-    }).catch(()=>setError(true))
-  },[])
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+
+    async function loadWorkspace() {
+      setError(location.search.includes('error=1'))
+      try {
+        const response = await fetch('/api/workspace', { cache: 'no-store', signal })
+        if (signal.aborted) return
+        if ([401, 503].includes(response.status)) {
+          location.replace('/?access=signin')
+          return
+        }
+        if (!response.ok) throw new Error('Workspace unavailable')
+        const data: Studio = await response.json()
+        if (!signal.aborted) setStudio(data)
+      } catch {
+        if (!signal.aborted) setError(true)
+      }
+    }
+
+    // Cancel a discarded mount before it starts a session request.
+    const timer = window.setTimeout(loadWorkspace, 0)
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [])
+
   if (!studio) {
     return error ? (
       <div role="alert">

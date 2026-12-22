@@ -8,30 +8,45 @@ import './access-dialog.css'
 type Mode = 'signin' | 'register' | 'verify'
 
 export function AccessDialog() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<'signin' | 'register' | null>(null)
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    const access = url.searchParams.get('access')
+    if (access !== 'signin' && access !== 'register') return
+
+    setOpen(access)
+    url.searchParams.delete('access')
+    window.history.replaceState(window.history.state, '', url)
+  }, [])
   return (
     <>
       <a
         className="yellow"
-        href="/login"
+        href="/?access=signin"
         aria-haspopup="dialog"
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey) return
           event.preventDefault()
-          setOpen(true)
+          setOpen('signin')
         }}
       >
         Sign in →
       </a>
-      {open && createPortal(<EmailDialog dismiss={() => setOpen(false)} />, document.body)}
+      {open && createPortal(<EmailDialog initialMode={open} dismiss={() => setOpen(null)} />, document.body)}
     </>
   )
 }
 
-function EmailDialog({ dismiss }: { dismiss: () => void }) {
+function EmailDialog({
+  initialMode,
+  dismiss,
+}: {
+  initialMode: 'signin' | 'register'
+  dismiss: () => void
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [mode, setMode] = useState<Mode>('signin')
-  const [ready, setReady] = useState<boolean>()
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
@@ -41,10 +56,6 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
 
   useEffect(() => {
     dialog.current?.showModal()
-    fetch('/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
-      .then((response) => response.json())
-      .then((result) => setReady(result.ready === true))
-      .catch(() => setReady(false))
   }, [])
 
   useEffect(() => {
@@ -54,7 +65,7 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
     root
       .querySelector<HTMLInputElement>(mode === 'verify' ? 'input[name=token]' : 'input:enabled')
       ?.focus({ preventScroll: true })
-  }, [mode, ready])
+  }, [mode])
 
   function change(next: Mode) {
     setMode(next)
@@ -63,7 +74,7 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!ready || busy) return
+    if (busy) return
     const body = new URLSearchParams({ action: mode })
     new FormData(event.currentTarget).forEach((value, key) => {
       if (!verifying || key === 'email' || key === 'token') body.set(key, String(value))
@@ -71,6 +82,11 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
     setBusy(true)
     setMessage('')
     try {
+      const health = await fetch('/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
+      if (!health.ok || !(await health.json()).ready) {
+        setMessage('Account access is unavailable. Please try again later.')
+        return
+      }
       const response = await fetch('/api/access', {
         method: 'POST',
         body,
@@ -115,6 +131,9 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
         <button className="accessClose" aria-label="Close" onClick={() => dialog.current?.close()}>
           ×
         </button>
+        <div className="accessBrand">
+          <span aria-hidden="true">↗</span> GrowthPilot AI
+        </div>
         <h2 id="accessTitle">
           {verifying ? 'Check your inbox' : register ? 'Create your account' : 'Sign in'}
         </h2>
@@ -126,14 +145,15 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
               : 'We’ll email you a one-time code.'}
         </p>
         <form onSubmit={submit} method="post" action="/api/access">
-          <fieldset disabled={!ready || busy}>
+          <fieldset disabled={busy}>
             <div hidden={verifying}>
               {(register || (verifying && joining)) && <BusinessFields />}
               <label>
-                Email
+                Email address
                 <input
                   name="email"
                   type="email"
+                  placeholder="you@example.com"
                   required
                   autoComplete="email"
                   maxLength={254}
@@ -165,18 +185,11 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
                   : register
                     ? 'Register'
                     : 'Send my code'}
+              {!busy && <span aria-hidden="true">→</span>}
             </button>
           </fieldset>
         </form>
         {message && <p role="alert">{message}</p>}
-        {ready === false && (
-          <p className="accessOffline" role="status">
-            Sign-in is offline.{' '}
-            <a href="/#prompt" onClick={() => dialog.current?.close()}>
-              Try a sample campaign
-            </a>
-          </p>
-        )}
         <div className="accessSwitch">
           {verifying ? (
             <button disabled={busy} onClick={() => change(joining ? 'register' : 'signin')}>
@@ -190,7 +203,6 @@ function EmailDialog({ dismiss }: { dismiss: () => void }) {
               </button>
             </>
           )}
-          <a href="/login">Other sign-in options</a>
         </div>
       </div>
     </dialog>

@@ -34,7 +34,11 @@ export function SocialAccounts({ demo = false }: { demo?: boolean }) {
   const [notice, setNotice] = useState('')
   const [authorization, setAuthorization] = useState<{authUrl:string;connectionId:string}>()
 
+  const refreshing = useRef(false)
+
   async function refresh() {
+    if (refreshing.current) return
+    refreshing.current = true
     setBusy(true)
     setAuthorization(undefined)
     setNotice('')
@@ -45,12 +49,15 @@ export function SocialAccounts({ demo = false }: { demo?: boolean }) {
     } catch {
       setNotice('Could not load accounts. Check your session and try again.')
     } finally {
+      refreshing.current = false
       setBusy(false)
     }
   }
 
   useEffect(() => {
-    if (!demo) void refresh()
+    if (demo) return
+    const timer = window.setTimeout(refresh, 0)
+    return () => window.clearTimeout(timer)
   }, [demo])
 
   useEffect(() => {
@@ -143,7 +150,7 @@ export function SocialAccounts({ demo = false }: { demo?: boolean }) {
     <section id="social-accounts" className="socialHub" aria-label="Social accounts">
       <div className="socialTitle">
         <h2>Social accounts</h2>
-        {!demo && <button disabled={busy} onClick={refresh}>Refresh</button>}
+        {!demo && <button type="button" disabled={busy} onClick={refresh}>Refresh</button>}
       </div>
       {demo ? (
         <p className="socialGuide">
